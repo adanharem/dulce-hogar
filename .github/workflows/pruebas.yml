@@ -1,0 +1,26 @@
+name: Pruebas
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Pruebas unitarias
+        run: npm test
+      - name: Compilación
+        run: npm run build
+      - name: Sintaxis de PHP
+        run: find public -name '*.php' -print0 | xargs -0 -n 1 php -l

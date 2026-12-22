@@ -1,0 +1,8 @@
+node_modules/
+dist/
+*.tsbuildinfo
+public/api/config.local.php
+dulce_hogar_config.php
+.env
+.env.local
+*.log
